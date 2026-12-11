@@ -1,0 +1,17 @@
+{{>header}}
+{{>nav}}
+<main id="main-content" class="portal-wrap portal-main form-page">
+    <a class="back-link" href="/students/">&larr; Students list</a>
+    <h1>Add a new student</h1>
+    {{#errors}}
+    <p class="validation-message" role="alert">{{msg}}</p>
+    {{/errors}}
+    <form class="form-card" action="/supplier-add" method="POST">
+        {{>supplier-form-fields}}
+        <div class="form-actions">
+            <button type="submit" class="portal-button">Add student</button>
+            <a class="portal-button portal-button-outline" href="/students/">Cancel</a>
+        </div>
+    </form>
+</main>
+{{>footer}}

@@ -1,0 +1,10 @@
+{{>header}}
+{{>nav}}
+<main id="main-content" class="portal-wrap portal-main form-page">
+    <div class="form-card status-card">
+        <h1>Something went wrong</h1>
+        {{#message}}<p class="validation-message" role="alert">{{.}}</p>{{/message}}
+        <a class="portal-button" href="/">Return home</a>
+    </div>
+</main>
+{{>footer}}

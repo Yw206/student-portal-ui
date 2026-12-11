@@ -1,0 +1,40 @@
+{{>header}}
+{{>nav}}
+<main id="main-content" class="portal-wrap portal-main form-page">
+    <a class="back-link" href="/students/">&larr; Students list</a>
+    <h1>Edit student</h1>
+    {{#errors}}
+    <p class="validation-message" role="alert">{{msg}}</p>
+    {{/errors}}
+    {{#supplier}}
+    <form class="form-card" action="/supplier-update" method="POST">
+        <input type="hidden" id="id" name="id" value="{{id}}">
+        {{>supplier-form-fields}}
+        <div class="form-actions">
+            <button type="submit" class="portal-button">Save changes</button>
+            <a class="portal-button portal-button-outline" href="/students/">Cancel</a>
+            <button type="button" class="portal-button portal-button-danger-outline delete-trigger" data-toggle="modal" data-target="#exampleModal">Delete this student</button>
+        </div>
+    </form>
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-describedby="delete-description" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="exampleModalLabel">Delete student?</h2>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div id="delete-description" class="modal-body">
+                    Are you sure you want to delete the record for <strong>{{name}}</strong>?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="portal-button portal-button-outline" data-dismiss="modal">Cancel</button>
+                    <form action="/supplier-remove/{{id}}" method="POST">
+                        <button type="submit" class="portal-button portal-button-danger">Delete student</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{/supplier}}
+</main>
+{{>footer}}

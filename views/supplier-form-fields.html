@@ -1,0 +1,27 @@
+<p class="field-instructions">All fields are required.</p>
+<div class="field-grid">
+    <div class="portal-field field-wide">
+        <label for="name">Full name</label>
+        <input value="{{supplier.name}}" type="text" id="name" name="name" autocomplete="name">
+    </div>
+    <div class="portal-field field-wide">
+        <label for="address">Address</label>
+        <input value="{{supplier.address}}" type="text" id="address" name="address" autocomplete="street-address">
+    </div>
+    <div class="portal-field">
+        <label for="city">City</label>
+        <input value="{{supplier.city}}" type="text" id="city" name="city" autocomplete="address-level2">
+    </div>
+    <div class="portal-field">
+        <label for="state">State</label>
+        <input value="{{supplier.state}}" type="text" id="state" name="state" autocomplete="address-level1">
+    </div>
+    <div class="portal-field">
+        <label for="email">Email</label>
+        <input value="{{supplier.email}}" type="email" id="email" name="email" autocomplete="email">
+    </div>
+    <div class="portal-field">
+        <label for="phone">Phone</label>
+        <input value="{{supplier.phone}}" type="tel" id="phone" name="phone" autocomplete="tel">
+    </div>
+</div>

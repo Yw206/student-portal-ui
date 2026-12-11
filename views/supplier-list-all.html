@@ -1,0 +1,40 @@
+{{>header}}
+{{>nav}}
+<main id="main-content" class="portal-wrap portal-main">
+    <div class="page-heading">
+        <h1 id="students-heading">All students</h1>
+        <a class="portal-button" href="/supplier-add"><span aria-hidden="true">+</span> Add a new student</a>
+    </div>
+    <div class="table-card" role="region" aria-labelledby="students-heading" tabindex="0">
+        <table class="records-table">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Address</th>
+                    <th scope="col">City</th>
+                    <th scope="col">State</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#students}}
+                <tr>
+                    <th scope="row">{{name}}</th>
+                    <td>{{address}}</td>
+                    <td>{{city}}</td>
+                    <td>{{state}}</td>
+                    <td>{{email}}</td>
+                    <td>{{phone}}</td>
+                    <td><a class="portal-button portal-button-outline portal-button-small" href="/supplier-update/{{id}}" aria-label="Edit {{name}}">Edit</a></td>
+                </tr>
+                {{/students}}
+                {{^students}}
+                <tr><td class="empty-table" colspan="7">No students have been added yet.</td></tr>
+                {{/students}}
+            </tbody>
+        </table>
+    </div>
+</main>
+{{>footer}}
