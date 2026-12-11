@@ -5,11 +5,25 @@
         <h1 id="students-heading">All students</h1>
         <a class="portal-button" href="/supplier-add"><span aria-hidden="true">+</span> Add a new student</a>
     </div>
+    <div class="records-toolbar" id="student-list-controls" hidden>
+        <div class="portal-field">
+            <label for="student-list-search">Search students</label>
+            <input id="student-list-search" type="search" placeholder="Search by name, location or contact details" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="portal-field">
+            <label for="student-list-sort">Sort by name</label>
+            <select id="student-list-sort">
+                <option value="ascending">A–Z</option>
+                <option value="descending">Z–A</option>
+            </select>
+        </div>
+        <p class="records-count" id="student-list-count" role="status"></p>
+    </div>
     <div class="table-card" role="region" aria-labelledby="students-heading" tabindex="0">
         <table class="records-table">
             <thead>
                 <tr>
-                    <th scope="col">Name</th>
+                    <th scope="col" id="student-list-name">Name</th>
                     <th scope="col">Address</th>
                     <th scope="col">City</th>
                     <th scope="col">State</th>
@@ -18,9 +32,9 @@
                     <th scope="col">Actions</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="student-list-rows">
                 {{#students}}
-                <tr>
+                <tr data-student-record>
                     <th scope="row">{{name}}</th>
                     <td>{{address}}</td>
                     <td>{{city}}</td>
@@ -33,8 +47,12 @@
                 {{^students}}
                 <tr><td class="empty-table" colspan="7">No students have been added yet.</td></tr>
                 {{/students}}
+                <tr id="student-list-no-matches" hidden>
+                    <td class="empty-table" colspan="7">No students match your search.</td>
+                </tr>
             </tbody>
         </table>
     </div>
 </main>
+<script src="/js/student-list.js" defer></script>
 {{>footer}}
