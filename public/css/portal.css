@@ -158,6 +158,22 @@ body {
     overflow-x: auto;
 }
 
+.records-toolbar:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 24rem) minmax(7rem, 10rem) auto;
+    align-items: end;
+    gap: .75rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.records-count {
+    align-self: end;
+    justify-self: end;
+    margin: 0 0 .55rem;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
 .records-table {
     width: 100%;
     min-width: 50rem;
@@ -254,7 +270,8 @@ body {
     font-weight: 650;
 }
 
-.portal-field input {
+.portal-field input,
+.portal-field select {
     width: 100%;
     min-height: 2.85rem;
     padding: .55rem .75rem;
@@ -322,6 +339,15 @@ body {
     .home-layout,
     .field-grid {
         grid-template-columns: 1fr;
+    }
+
+    .records-toolbar:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .records-count {
+        justify-self: start;
+        margin-bottom: 0;
     }
 
     .home-photo {
