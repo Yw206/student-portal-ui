@@ -35,7 +35,12 @@
             <tbody id="student-list-rows">
                 {{#students}}
                 <tr data-student-record>
-                    <th scope="row">{{name}}</th>
+                    <th scope="row">
+                        {{#studentPhotosEnabled}}{{#photo_key}}
+                        <img class="student-photo" src="/student-photo/{{id}}?v={{photo_key}}" alt="" width="40" height="40" loading="lazy">
+                        {{/photo_key}}{{/studentPhotosEnabled}}
+                        {{name}}
+                    </th>
                     <td>{{address}}</td>
                     <td>{{city}}</td>
                     <td>{{state}}</td>

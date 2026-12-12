@@ -6,8 +6,15 @@
     {{#errors}}
     <p class="validation-message" role="alert">{{msg}}</p>
     {{/errors}}
-    <form class="form-card" action="/supplier-add" method="POST">
+    <form class="form-card" action="/supplier-add" method="POST"{{#studentPhotosEnabled}} enctype="multipart/form-data"{{/studentPhotosEnabled}}>
         {{>supplier-form-fields}}
+        {{#studentPhotosEnabled}}
+        <div class="portal-field student-photo-field">
+            <label for="student-photo">Profile photo</label>
+            <input id="student-photo" name="photo" type="file" accept="image/jpeg,image/png" aria-describedby="student-photo-help" required>
+            <p class="field-instructions" id="student-photo-help">Choose a JPG or PNG up to 2 MB.</p>
+        </div>
+        {{/studentPhotosEnabled}}
         <div class="form-actions">
             <button type="submit" class="portal-button">Add student</button>
             <a class="portal-button portal-button-outline" href="/students/">Cancel</a>

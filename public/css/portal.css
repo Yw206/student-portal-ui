@@ -206,6 +206,27 @@ body {
     background: #f7fafc;
 }
 
+.student-photo {
+    display: inline-block;
+    margin-inline-end: .55rem;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+}
+
+.student-photo-field {
+    margin-top: 1.25rem;
+}
+
+.student-photo-preview {
+    display: block;
+    margin-bottom: .75rem;
+}
+
+.student-photo-field .field-instructions {
+    margin: .35rem 0 0;
+}
+
 .empty-table {
     color: var(--muted);
 }

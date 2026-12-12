@@ -7,9 +7,19 @@
     <p class="validation-message" role="alert">{{msg}}</p>
     {{/errors}}
     {{#supplier}}
-    <form class="form-card" action="/supplier-update" method="POST">
+    <form class="form-card" action="/supplier-update" method="POST"{{#studentPhotosEnabled}} enctype="multipart/form-data"{{/studentPhotosEnabled}}>
         <input type="hidden" id="id" name="id" value="{{id}}">
         {{>supplier-form-fields}}
+        {{#studentPhotosEnabled}}
+        <div class="portal-field student-photo-field">
+            {{#photo_key}}
+            <img class="student-photo student-photo-preview" src="/student-photo/{{id}}?v={{photo_key}}" alt="Current student profile photo" width="88" height="88">
+            {{/photo_key}}
+            <label for="student-photo">Replace profile photo</label>
+            <input id="student-photo" name="photo" type="file" accept="image/jpeg,image/png" aria-describedby="student-photo-help">
+            <p class="field-instructions" id="student-photo-help">Choose a new JPG or PNG up to 2 MB, or leave this field empty.</p>
+        </div>
+        {{/studentPhotosEnabled}}
         <div class="form-actions">
             <button type="submit" class="portal-button">Save changes</button>
             <a class="portal-button portal-button-outline" href="/students/">Cancel</a>
